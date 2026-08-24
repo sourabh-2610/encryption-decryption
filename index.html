@@ -1,0 +1,1197 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Encryption & Decryption</title>
+
+    <!-- MODERN FONT SYSTEM -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Sora:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- BACKGROUND -->
+    <canvas id="bgCanvas"></canvas>
+
+    <div class="bg-glow bg-glow-1"></div>
+    <div class="bg-glow bg-glow-2"></div>
+    <div class="bg-glow bg-glow-3"></div>
+
+
+    <!-- NAVIGATION -->
+    <nav>
+
+        <div class="nav-inner">
+
+            <div class="nav-brand">
+                <!-- <span class="brand-dot"></span> -->
+                
+            </div>
+
+            <ul class="nav-links">
+
+                <li>
+                    <a href="#concepts">Concepts</a>
+                </li>
+
+                <li>
+                    <a href="#how">How It Works</a>
+                </li>
+
+                <li>
+                    <a href="#importance">Importance</a>
+                </li>
+
+                <li>
+                    <a href="#real-life">Real Life</a>
+                </li>
+
+                <li>
+                    <a href="#demo">Live Example</a>
+                </li>
+
+            </ul>
+
+        </div>
+
+    </nav>
+
+
+    <!-- TOAST -->
+    <div class="toast" id="toast">
+        ✓ Copied to clipboard!
+    </div>
+
+
+    <!-- HERO -->
+    <section class="hero">
+
+        <div class="container hero-content">
+
+            <div class="hero-badge">
+                <span></span>
+                
+            </div>
+
+            <h1>
+                <span>Encryption </span>
+                <em>&</em> <span>Decryption</span>
+                <!-- <span>Decryption</span> -->
+            </h1>
+
+            <p>
+                The invisible technology protecting your messages,
+                payments, passwords and personal data every single day.
+            </p>
+
+            <div class="hero-line">
+                <span></span>
+                <div>LOCK IT · SCRAMBLE IT · PROTECT IT</div>
+                <span></span>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- CONCEPTS -->
+    <section id="concepts">
+
+        <div class="container">
+
+            <div class="sec-head reveal">
+
+                <span class="sec-tag">
+                    01 / FUNDAMENTALS
+                </span>
+
+                <h2>
+                    What is Encryption & Decryption?
+                </h2>
+
+                <p>
+                    Two sides of the same process that keep digital
+                    information protected.
+                </p>
+
+            </div>
+
+
+            <div class="grid-2">
+
+
+                <!-- ENCRYPTION -->
+
+                <div
+                    class="card clickable reveal"
+                    onclick="toggleDemo('encDemo', this)"
+                >
+
+                    <div class="card-number">
+                        01
+                    </div>
+
+                    <div class="ico">
+                        🔒
+                    </div>
+
+                    <h3>
+                        Encryption
+                    </h3>
+
+                    <p>
+                        Encryption converts
+                        <strong>readable data</strong>
+                        into
+                        <strong>scrambled, unreadable data</strong>
+                        using an algorithm and a key.
+                    </p>
+
+                    <div class="analogy">
+                        Like locking your diary with a lock that only
+                        the person with the correct key can open.
+                    </div>
+
+                    <div class="card-cta">
+                        Click to try it live →
+                    </div>
+
+
+                    <div
+                        class="mini-demo"
+                        id="encDemo"
+                        onclick="event.stopPropagation()"
+                    >
+
+                        <div class="mini-demo-inner">
+
+                            <span class="mini-label">
+                                TYPE ANYTHING — WATCH IT ENCRYPT
+                            </span>
+
+                            <input
+                                type="text"
+                                class="mini-input"
+                                id="miniEncIn"
+                                placeholder="e.g. Hello World"
+                                maxlength="40"
+                            >
+
+                            <div
+                                class="mini-output"
+                                id="miniEncOut"
+                            >
+                                Encrypted text appears here...
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- DECRYPTION -->
+
+                <div
+                    class="card clickable reveal"
+                    onclick="toggleDemo('decDemo', this)"
+                >
+
+                    <div class="card-number">
+                        02
+                    </div>
+
+                    <div class="ico">
+                        🔓
+                    </div>
+
+                    <h3>
+                        Decryption
+                    </h3>
+
+                    <p>
+                        Decryption is the reverse process.
+                        It transforms
+                        <strong>ciphertext</strong>
+                        back into
+                        <strong>readable plaintext</strong>
+                        using the correct key.
+                    </p>
+
+                    <div class="analogy">
+                        Like using the correct key to unlock the
+                        diary and read the original message again.
+                    </div>
+
+                    <div class="card-cta">
+                        Click to try it live →
+                    </div>
+
+
+                    <div
+                        class="mini-demo"
+                        id="decDemo"
+                        onclick="event.stopPropagation()"
+                    >
+
+                        <div class="mini-demo-inner">
+
+                            <span class="mini-label">
+                                PASTE ENCRYPTED TEXT
+                            </span>
+
+                            <input
+                                type="text"
+                                class="mini-input"
+                                id="miniDecIn"
+                                placeholder="Paste scrambled text..."
+                                maxlength="80"
+                            >
+
+                            <div
+                                class="mini-output decrypted"
+                                id="miniDecOut"
+                            >
+                                Decrypted text appears here...
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- HOW IT WORKS -->
+    <section id="how">
+
+        <div class="container">
+
+            <div class="sec-head reveal">
+
+                <span class="sec-tag">
+                    02 / PROCESS
+                </span>
+
+                <h2>
+                    How Does It Work?
+                </h2>
+
+                <p>
+                    From a readable message to protected ciphertext —
+                    and back again.
+                </p>
+
+            </div>
+
+
+            <!-- ENCRYPTION -->
+
+            <div class="how-block reveal">
+
+                <div class="block-title">
+
+                    <div class="block-icon">
+                        🔐
+                    </div>
+
+                    <div>
+                        <span>PROCESS A</span>
+                        <h3>How Encryption Works</h3>
+                    </div>
+
+                </div>
+
+
+                <div class="flow">
+
+
+                    <div class="flow-box">
+
+                        <div class="ico">
+                            📝
+                        </div>
+
+                        <h4>
+                            Plaintext
+                        </h4>
+
+                        <p>
+                            "Hello World"
+                        </p>
+
+                    </div>
+
+
+                    <div class="flow-arrow">
+                        →
+                    </div>
+
+
+                    <div class="flow-box">
+
+                        <div class="ico">
+                            🔑
+                        </div>
+
+                        <h4>
+                            Secret Key
+                        </h4>
+
+                        <p>
+                            Your password
+                        </p>
+
+                    </div>
+
+
+                    <div class="flow-arrow">
+                        →
+                    </div>
+
+
+                    <div class="flow-box">
+
+                        <div class="ico">
+                            ⚙️
+                        </div>
+
+                        <h4>
+                            Algorithm
+                        </h4>
+
+                        <p>
+                            AES / RSA
+                        </p>
+
+                    </div>
+
+
+                    <div class="flow-arrow">
+                        →
+                    </div>
+
+
+                    <div class="flow-box result-box">
+
+                        <div class="ico">
+                            🔒
+                        </div>
+
+                        <h4>
+                            Ciphertext
+                        </h4>
+
+                        <p>
+                            "aX9#kL2@..."
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <ul class="steps">
+
+
+                    <li>
+
+                        <div class="step-n">
+                            01
+                        </div>
+
+                        <div class="step-body">
+
+                            <h4>
+                                You write your message
+                            </h4>
+
+                            <p>
+                                Original readable data such as
+                                "My password is 1234".
+                            </p>
+
+                        </div>
+
+                    </li>
+
+
+                    <li>
+
+                        <div class="step-n">
+                            02
+                        </div>
+
+                        <div class="step-body">
+
+                            <h4>
+                                A secret key is used
+                            </h4>
+
+                            <p>
+                                The key provides the secret information
+                                required by the encryption process.
+                            </p>
+
+                        </div>
+
+                    </li>
+
+
+                    <li>
+
+                        <div class="step-n">
+                            03
+                        </div>
+
+                        <div class="step-body">
+
+                            <h4>
+                                The algorithm processes it
+                            </h4>
+
+                            <p>
+                                Mathematical operations transform the
+                                original data into protected information.
+                            </p>
+
+                        </div>
+
+                    </li>
+
+
+                    <li>
+
+                        <div class="step-n">
+                            04
+                        </div>
+
+                        <div class="step-body">
+
+                            <h4>
+                                Ciphertext is created
+                            </h4>
+
+                            <p>
+                                The result looks like random data and
+                                cannot be understood normally.
+                            </p>
+
+                        </div>
+
+                    </li>
+
+
+                </ul>
+
+            </div>
+
+
+            <!-- DECRYPTION -->
+
+            <div class="how-block reveal">
+
+                <div class="block-title">
+
+                    <div class="block-icon">
+                        🔓
+                    </div>
+
+                    <div>
+                        <span>PROCESS B</span>
+                        <h3>How Decryption Works</h3>
+                    </div>
+
+                </div>
+
+
+                <div class="flow">
+
+
+                    <div class="flow-box result-box">
+
+                        <div class="ico">
+                            🔒
+                        </div>
+
+                        <h4>
+                            Ciphertext
+                        </h4>
+
+                        <p>
+                            "aX9#kL2@..."
+                        </p>
+
+                    </div>
+
+
+                    <div class="flow-arrow">
+                        →
+                    </div>
+
+
+                    <div class="flow-box">
+
+                        <div class="ico">
+                            🔑
+                        </div>
+
+                        <h4>
+                            Same Key
+                        </h4>
+
+                        <p>
+                            Your password
+                        </p>
+
+                    </div>
+
+
+                    <div class="flow-arrow">
+                        →
+                    </div>
+
+
+                    <div class="flow-box">
+
+                        <div class="ico">
+                            ⚙️
+                        </div>
+
+                        <h4>
+                            Algorithm
+                        </h4>
+
+                        <p>
+                            Reverse process
+                        </p>
+
+                    </div>
+
+
+                    <div class="flow-arrow">
+                        →
+                    </div>
+
+
+                    <div class="flow-box">
+
+                        <div class="ico">
+                            📝
+                        </div>
+
+                        <h4>
+                            Plaintext
+                        </h4>
+
+                        <p>
+                            "Hello World"
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <ul class="steps">
+
+
+                    <li>
+
+                        <div class="step-n">
+                            01
+                        </div>
+
+                        <div class="step-body">
+
+                            <h4>
+                                You receive ciphertext
+                            </h4>
+
+                            <p>
+                                The encrypted message appears as
+                                unreadable information.
+                            </p>
+
+                        </div>
+
+                    </li>
+
+
+                    <li>
+
+                        <div class="step-n">
+                            02
+                        </div>
+
+                        <div class="step-body">
+
+                            <h4>
+                                You provide the correct key
+                            </h4>
+
+                            <p>
+                                The correct key is required to
+                                successfully decrypt the information.
+                            </p>
+
+                        </div>
+
+                    </li>
+
+
+                    <li>
+
+                        <div class="step-n">
+                            03
+                        </div>
+
+                        <div class="step-body">
+
+                            <h4>
+                                The algorithm processes the data
+                            </h4>
+
+                            <p>
+                                The decryption algorithm verifies and
+                                transforms the protected information.
+                            </p>
+
+                        </div>
+
+                    </li>
+
+
+                    <li>
+
+                        <div class="step-n">
+                            04
+                        </div>
+
+                        <div class="step-body">
+
+                            <h4>
+                                Original message returns
+                            </h4>
+
+                            <p>
+                                The ciphertext becomes readable again.
+                            </p>
+
+                        </div>
+
+                    </li>
+
+
+                </ul>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- IMPORTANCE -->
+    <section id="importance">
+
+        <div class="container">
+
+            <div class="sec-head reveal">
+
+                <span class="sec-tag">
+                    03 / WHY IT MATTERS
+                </span>
+
+                <h2>
+                    Importance of Encryption
+                </h2>
+
+                <p>
+                    Encryption is one of the foundations of
+                    digital security and privacy.
+                </p>
+
+            </div>
+
+
+            <div class="card importance-card reveal">
+
+
+                <div class="importance-item">
+
+                    <div class="imp-icon">
+                        🛡️
+                    </div>
+
+                    <div class="imp-text">
+
+                        <h4>
+                            Protects Personal Privacy
+                        </h4>
+
+                        <p>
+                            Encryption protects private messages,
+                            photos, financial information and other
+                            sensitive digital data from unauthorized access.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="importance-item">
+
+                    <div class="imp-icon">
+                        💳
+                    </div>
+
+                    <div class="imp-text">
+
+                        <h4>
+                            Secures Financial Transactions
+                        </h4>
+
+                        <p>
+                            Online banking, card payments and digital
+                            payment systems use encryption to protect
+                            sensitive information while it is transmitted.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="importance-item">
+
+                    <div class="imp-icon">
+                        🏢
+                    </div>
+
+                    <div class="imp-text">
+
+                        <h4>
+                            Protects Business Data
+                        </h4>
+
+                        <p>
+                            Organizations use encryption to protect
+                            customer information, confidential files,
+                            credentials and internal communication.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="importance-item">
+
+                    <div class="imp-icon">
+                        🌐
+                    </div>
+
+                    <div class="imp-text">
+
+                        <h4>
+                            Builds Internet Trust
+                        </h4>
+
+                        <p>
+                            Secure websites, HTTPS connections and many
+                            digital services rely on cryptographic techniques
+                            to establish secure communication.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="importance-item">
+
+                    <div class="imp-icon">
+                        🔐
+                    </div>
+
+                    <div class="imp-text">
+
+                        <h4>
+                            Reduces Data Theft Risk
+                        </h4>
+
+                        <p>
+                            Even if protected data is intercepted or accessed
+                            without authorization, strong encryption can make
+                            it extremely difficult to understand.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- REAL LIFE -->
+    <section id="real-life">
+
+        <div class="container">
+
+            <div class="sec-head reveal">
+
+                <span class="sec-tag">
+                    04 / EVERYDAY LIFE
+                </span>
+
+                <h2>
+                    Encryption Around You
+                </h2>
+
+                <p>
+                    You probably use encryption more often than you realize.
+                </p>
+
+            </div>
+
+
+            <div class="grid-3">
+
+
+                <div class="card reveal">
+
+                    <div class="ico">
+                        💬
+                    </div>
+
+                    <h3>
+                        Messaging
+                    </h3>
+
+                    <p>
+                        Secure messaging services can use encryption
+                        to protect messages while they travel between
+                        users.
+                    </p>
+
+                    <div class="example-analogy">
+                        Think of it like sending a locked letter.
+                    </div>
+
+                </div>
+
+
+                <div class="card reveal">
+
+                    <div class="ico">
+                        💳
+                    </div>
+
+                    <h3>
+                        Online Payments
+                    </h3>
+
+                    <p>
+                        When you make an online payment, encryption and
+                        other security technologies help protect sensitive
+                        information during communication.
+                    </p>
+
+                    <div class="example-analogy">
+                        Your information travels in protected form.
+                    </div>
+
+                </div>
+
+
+                <div class="card reveal">
+
+                    <div class="ico">
+                        📱
+                    </div>
+
+                    <h3>
+                        Smartphones
+                    </h3>
+
+                    <p>
+                        Modern smartphones can use encryption to protect
+                        stored information so unauthorized people cannot
+                        simply read the data.
+                    </p>
+
+                    <div class="example-analogy">
+                        Like putting your digital life inside a vault.
+                    </div>
+
+                </div>
+
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- LIVE DEMO -->
+    <section id="demo">
+
+        <div class="container">
+
+            <div class="sec-head reveal">
+
+                <span class="sec-tag">
+                    05 / LIVE EXPERIMENT
+                </span>
+
+                <h2>
+                    Let's Actually do it.
+                </h2>
+
+                <p>
+                    Try a real browser-based AES-256-GCM demonstration.
+                </p>
+
+            </div>
+
+
+            <div class="lab reveal">
+
+
+                <div class="lab-head">
+
+                    <div>
+
+                        <span class="lab-overline">
+                            CRYPTOGRAPHY LAB
+                        </span>
+
+                        <h3>
+                            AES-256-GCM Encryption
+                        </h3>
+
+                    </div>
+
+                    <span class="lab-tag">
+                        ● LOCAL PROCESSING
+                    </span>
+
+                </div>
+
+
+                <div class="lab-body">
+
+                    <p class="lab-desc">
+
+                        This demonstration uses the
+                        <strong>Web Crypto API</strong>.
+                        Your text is processed directly in your browser.
+
+                    </p>
+
+
+                    <!-- MODE -->
+
+                    <div class="mode-toggle">
+
+                        <button
+                            class="mode-btn active"
+                            id="modeEnc"
+                            onclick="setMode('encrypt')"
+                        >
+                            🔒 Encrypt
+                        </button>
+
+                        <button
+                            class="mode-btn"
+                            id="modeDec"
+                            onclick="setMode('decrypt')"
+                        >
+                            🔓 Decrypt
+                        </button>
+
+                    </div>
+
+
+                    <!-- MESSAGE -->
+
+                    <div class="field">
+
+                        <label id="msgLabel">
+                            YOUR SECRET MESSAGE
+                        </label>
+
+                        <textarea
+                            class="input"
+                            id="demoIn"
+                            rows="4"
+                            placeholder="Type your secret message..."
+                        ></textarea>
+
+                    </div>
+
+
+                    <!-- KEY -->
+
+                    <div class="field">
+
+                        <label>
+                            SECRET KEY / PASSPHRASE
+                        </label>
+
+                        <input
+                            type="password"
+                            class="input"
+                            id="demoKey"
+                            placeholder="Enter your secret key..."
+                            autocomplete="off"
+                        >
+
+                    </div>
+
+
+                    <!-- BUTTONS -->
+
+                    <div class="lab-btns">
+
+                        <button
+                            class="btn-sm btn-enc"
+                            id="actBtn"
+                            onclick="demoAction()"
+                        >
+                            🔒 Encrypt
+                        </button>
+
+                        <button
+                            class="btn-sm btn-clr"
+                            onclick="demoClear()"
+                        >
+                            Clear
+                        </button>
+
+                        <button
+                            class="btn-sm btn-cpy"
+                            onclick="copyOut()"
+                        >
+                            Copy
+                        </button>
+
+                    </div>
+
+
+                    <!-- OUTPUT -->
+
+                    <div
+                        class="output"
+                        id="demoOut"
+                    >
+
+                        <span class="output-tag">
+                            OUTPUT
+                        </span>
+
+                        <span class="output-placeholder">
+                            Result appears here...
+                        </span>
+
+                    </div>
+
+
+                    <!-- HINT -->
+
+                    <div class="hint">
+
+                        <h4>
+                            HOW TO USE
+                        </h4>
+
+                        <p>
+
+                            <strong>Encrypt:</strong>
+                            Enter a message → enter a key →
+                            click Encrypt.
+
+                            <br>
+
+                            <strong>Decrypt:</strong>
+                            Switch to Decrypt → paste the encrypted
+                            text → enter the same key → click Decrypt.
+
+                        </p>
+
+                    </div>
+
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        <div class="container">
+
+            <div
+                class="footer-text"
+                id="footerText"
+            >
+                Thank You
+            </div>
+
+            <div class="footer-classy">
+                That's all, Folks!
+            </div>
+
+            <p class="footer-credit">
+
+                Crafted by
+                <span>
+                    Sourabh Dhulrao
+                </span>
+
+            </p>
+
+        </div>
+
+    </footer>
+
+
+    <!-- JAVASCRIPT -->
+    <script src="script.js"></script>
+
+</body>
+
+</html>
